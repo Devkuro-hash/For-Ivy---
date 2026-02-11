@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine, Ivy ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 30px 25px;
+    border-radius: 25px;
+    text-align: center;
+    width: 90%;
+    max-width: 380px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    animation: popIn 0.6s ease;
+    z-index: 2;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  h1 { color: #1e3a8a; margin-bottom: 10px; }
+  h2 { color: #1e40af; margin-bottom: 20px; }
+
+  p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+
+  .yes { background: #3b82f6; color: white; }
+  .no { background: #e5e7eb; color: #333; }
+
+  /* GIF overlay */
+  #gifContainer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  #gifContainer img {
+    max-width: 85%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+
+  #noteBtn {
+    display: none;
+    padding: 14px 26px;
+    font-size: 17px;
+    border-radius: 16px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+  }
+
+  #noteBtn.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* LOVE NOTE PAGE UPGRADE */
+  #loveNote {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    z-index: 20;
+    overflow-y: auto;
+    animation: fadeIn 0.8s ease;
+  }
+
+  #loveNote::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.3) 2px, transparent 2px);
+    background-size: 40px 40px;
+    opacity: 0.3;
+    animation: moveBg 20s linear infinite;
+  }
+
+  @keyframes moveBg {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+  }
+
+  .noteCard {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    padding: 40px 25px;
+    border-radius: 25px;
+    max-width: 700px;
+    margin: 80px auto;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: popIn 0.8s ease;
+  }
+
+  .noteCard h3 {
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: #1e3a8a;
+  }
+
+  .noteCard p {
+    font-size: 20px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #1e40af;
+  }
+
+  .closeBtn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  .closeBtn:hover {
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .floating {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    to {
+      transform: translateY(-120vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1>Hey Ivy 💙</h1>
+  <p>You make my days brighter just by being you.</p>
+  <h2 id="question">Will you be my Valentine?</h2>
+
+  <div class="buttons" id="buttons">
+    <button class="yes" onclick="yesFinal()">Yes 💖</button>
+    <button class="no" onclick="noClicked()">No 😒</button>
+  </div>
+</div>
+
+<div id="gifContainer">
+  <img src="bear2.gif">
+  <button id="noteBtn" onclick="showLoveNote()">View a special note 💌</button>
+</div>
+
+<div id="loveNote">
+  <div class="noteCard">
+    <h3>💌 A Special Note For You</h3>
+    <p>Ivy, you probably don’t even realize how much light you bring into my life every single day.</p>
+    <p>I know i can get insecure sometimes but its just the fear of losing you</p>
+    <p>From the way you smile to ur cute voice even when you whisper to the little things you do, you make my world feel warmer.</p>
+    <p>I don’t just like you. I truly, deeply love you. Even online, you make everything better.</p>
+    <p>Thanks for being my Valentine 💙💖</p>
+    <button class="closeBtn" onclick="location.reload()">Close 💙</button>
+  </div>
+</div>
+
+<script>
+let noCount = 0;
+let floatInterval;
+
+const noTexts = [
+  "Are you sure? 😳",
+  "Like… really sure? 🥺",
+  "This is getting painful 😭",
+  "Last chance fr 😒",
+  "Okay nah you’re joking 😅"
+];
+
+function noClicked() {
+  noCount++;
+  document.getElementById("question").innerText =
+    noTexts[Math.min(noCount - 1, noTexts.length - 1)];
+
+  if (noCount >= noTexts.length) {
+    document.getElementById("buttons").innerHTML =
+      `<button class="yes" onclick="yesFinal()">Fine… YES 💖</button>`;
+  }
+}
+
+function yesFinal() {
+  document.getElementById("card").style.display = "none";
+  const gif = document.getElementById("gifContainer");
+  gif.style.display = "flex";
+
+  setTimeout(() => {
+    const btn = document.getElementById("noteBtn");
+    btn.style.display = "inline-block";
+    setTimeout(() => {
+      btn.classList.add("show");
+    }, 50);
+  }, 2500);
+
+  startFloating();
+}
+
+function showLoveNote() {
+  document.getElementById("gifContainer").style.display = "none";
+  document.getElementById("loveNote").style.display = "block";
+  clearInterval(floatInterval);
+}
+
+function startFloating() {
+  floatInterval = setInterval(() => {
+    const el = document.createElement("div");
+    el.className = "floating";
+    el.innerText = Math.random() > 0.5 ? "💖" : "✨";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 7000);
+  }, 350);
+}
+</script>
+
+</body>
+</html>
